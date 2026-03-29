@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Card" load_steps=2 format=3 uid="uid://clcry3qx2cov8"]
+
+[ext_resource type="Script" uid="uid://cp87tcm73w8i6" path="res://Card.gd" id="1_xsktl"]
+
+[resource]
+script = ExtResource("1_xsktl")
+suit_type = 3
+card_rank = "J"
+card_value = 9
+metadata/_custom_type_script = "uid://cp87tcm73w8i6"
