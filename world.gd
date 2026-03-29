@@ -57,7 +57,7 @@ func _ready() -> void:
 	print("c hand")
 	for i in comp_hand:
 		print("Value : ", i.suit_type, " Rank  : ", i.card_rank)
-	# nge save urutan awal kartu buat ntar reset
+
 	
 	
 	
