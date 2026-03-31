@@ -6,6 +6,7 @@ var current_deck : Array = []
 
 var player_hand : Array = []
 var comp_hand : Array = []
+var card_on_table : Array = []
 
 # array buat fille path setiap folder suit
 var suit_path : Array = []
@@ -27,6 +28,7 @@ func load_all_cards():
 
 # fungsi buat shuffle/randomize deck kartu dan ngebagi rata antar players
 func shuffle_card ():
+	# ngecopy ke deck baru biar ntar reset lebih gampang
 	current_deck = full_deck.duplicate()
 	current_deck.shuffle()
 	
@@ -41,7 +43,17 @@ func sort_ascending(a,b):
 # fungsi buat sorting dari value ascending
 func sort_hand (hand_to_sort: Array):
 	hand_to_sort.sort_custom(sort_ascending)
-	
+
+func game_manager():
+	if card_on_table.is_empty():
+		print("Computer played a ",comp_hand[1].card_rank,comp_hand[1].suit_type)
+		card_on_table.append(comp_hand.pop_front())
+	else:
+		if card_on_table[0].card_value < player_hand[7].card_value:
+			print("Player played a ",player_hand[7].card_rank,player_hand[7].suit_type)
+			card_on_table.append(player_hand.pop_back())
+		else:
+			print("card invalid")
 	
 	
 # Called when the node enters the scene tree for the first time.
@@ -57,7 +69,9 @@ func _ready() -> void:
 	print("c hand")
 	for i in comp_hand:
 		print("Value : ", i.suit_type, " Rank  : ", i.card_rank)
-
+	
+	game_manager()
+	game_manager()
 	
 	
 	
