@@ -13,6 +13,10 @@ var suit_path : Array = []
 # string file path folder Cards
 var file_path = "res://Cards/"
 
+@onready var player_card: Label = $PlayerCard
+@onready var next: Button = $controls/MarginContainer/GridContainer/Next
+@onready var previous: Button = $controls/MarginContainer/GridContainer/Previous
+
 
 func load_all_cards():
 	# ngambil setiap path folder di folder Cards
@@ -44,16 +48,53 @@ func sort_ascending(a,b):
 func sort_hand (hand_to_sort: Array):
 	hand_to_sort.sort_custom(sort_ascending)
 
-func game_manager():
+func player_turn():
+	var player_pick = player_hand[7]
 	if card_on_table.is_empty():
-		print("Computer played a ",comp_hand[1].card_rank,comp_hand[1].suit_type)
-		card_on_table.append(comp_hand.pop_front())
+		print("Player played a ",player_pick.card_rank,player_pick.suit_type)
+		card_on_table.append(player_pick)
+		player_hand.remove_at(1)
+		
 	else:
-		if card_on_table[0].card_value < player_hand[7].card_value:
-			print("Player played a ",player_hand[7].card_rank,player_hand[7].suit_type)
-			card_on_table.append(player_hand.pop_back())
+		if card_on_table[0].card_value < player_pick.card_value:
+			card_on_table.clear()
+			print("Player played a ",player_pick.card_rank,player_pick.suit_type)
+			card_on_table.append(player_pick)
+			player_hand.remove_at(7)
 		else:
 			print("card invalid")
+	
+func comp_turn():
+	var comp_pick = null
+	if card_on_table.is_empty():
+		comp_pick = comp_hand[0]
+		print("Computer played a ",comp_pick.card_rank,comp_pick.suit_type)
+		card_on_table.append(comp_pick)
+		comp_hand.remove_at(1)
+		
+	else:
+		for i in range(1,comp_hand.size(),1):
+			if comp_hand[i].card_value > card_on_table[0].card_value:
+				comp_pick = comp_hand[i]
+				break
+			else:
+				comp_pick = null
+		if comp_pick != null:
+			card_on_table.clear()
+			print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
+			card_on_table.append(comp_pick)
+			comp_hand.remove_at(7)
+		else:
+			print("card invalid")
+	
+func game_manager():
+	var is_player_turn = false
+	if  not is_player_turn:
+		comp_turn()
+		is_player_turn = true
+	else:
+		player_turn()
+		is_player_turn = false
 	
 	
 # Called when the node enters the scene tree for the first time.
@@ -69,16 +110,11 @@ func _ready() -> void:
 	print("c hand")
 	for i in comp_hand:
 		print("Value : ", i.suit_type, " Rank  : ", i.card_rank)
-	
-	game_manager()
-	game_manager()
-	
-	
-	
 		
-	
-	
-	
+	game_manager()
+	game_manager()
+	game_manager()
+	game_manager()
 
 
 
