@@ -4,6 +4,11 @@ var full_deck : Array = []
 # array buat nyimpen deck yang bakal di play
 var current_deck : Array = []
 
+# signal yang ngirim array tangan ke ui
+signal player_hand_sent(player_hand:Array)
+signal comp_hand_sent(comp_hand:Array)
+
+# array buat nimpen karu yang in play
 var player_hand : Array = []
 var comp_hand : Array = []
 var card_on_table : Array = []
@@ -101,8 +106,13 @@ func game_manager():
 func _ready() -> void:
 	load_all_cards()
 	shuffle_card()
+	player_hand_sent.connect($"Basic Ui".grab_player_hand)
+	comp_hand_sent.connect($"Basic Ui".grab_comp_hand)
 	sort_hand(player_hand)
 	sort_hand(comp_hand)
+	player_hand_sent.emit(player_hand)
+	comp_hand_sent.emit(comp_hand)
+	
 	
 	print("p hand")
 	for i in player_hand:
