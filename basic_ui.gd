@@ -14,6 +14,7 @@ var index_hand_p = 0
 var index_hand_c = 0
 
 signal player_play 
+signal player_pass
 
 @onready var game_manager: Node2D = ($"../GameManager")
 
@@ -53,9 +54,22 @@ func _on_play_pressed() -> void:
 		
 	player_play.emit(index_hand_p)
 
+func _on_pass_pressed() -> void:
+	if not game_manager.is_player_turn:
+		print("Not your turn, wait")
+		return
+	player_label.text = "Player Pass"
+	table_label.text = "Table Cleared (Player Pass)"
+	player_pass.emit()
+
+func  _on_comp_pass():
+	table_label.text = "Table Cleared (Computer Pass)"
+	computer_label.text = "Computer Pass"
 
 func _ready() -> void:
 	$"../GameManager".comp_play.connect(grab_label_comp)
 	$"../GameManager".card_table.connect(grab_label_table)
+	$"../GameManager".comp_pass.connect(_on_comp_pass)
+	
 func _process(delta: float) -> void:
 	pass

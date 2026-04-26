@@ -38,7 +38,7 @@ text = "Card On Table : "
 
 [node name="MarginContainer4" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/margin_top = 200
+theme_override_constants/margin_top = 150
 
 [node name="Player" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -74,6 +74,16 @@ text = "Next"
 layout_mode = 2
 theme_override_constants/margin_bottom = 10
 
+[node name="GridContainer2" type="GridContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Pass" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Pass"
+
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer2/Pass" to="." method="_on_pass_pressed"]

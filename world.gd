@@ -12,11 +12,11 @@ signal comp_hand_ui(comp_hand:Array)
 signal player_hand_gm(player_hand:Array)
 signal comp_hand_gm(comp_hand:Array)
 
-# array buat nimpen karu yang in play
+# array buat nyimpen karu yang in play
 var player_hand : Array = []
 var comp_hand : Array = []
 
-# array buat fille path setiap folder suit
+# array buat file path setiap folder suit
 var suit_path : Array = []
 # string file path folder Cards
 var file_path = "res://Cards/"

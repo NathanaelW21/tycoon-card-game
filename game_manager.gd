@@ -9,6 +9,8 @@ var is_player_turn : bool = true
 signal comp_play
 signal card_table
 
+signal comp_pass
+
 func grab_player_hand(hand):
 	player_hand = hand
 
@@ -43,26 +45,33 @@ func comp_turn():
 		card_on_table.append(comp_pick)
 		card_table.emit(comp_pick)
 		comp_hand.remove_at(0)
+		switch_turn()
 		
 	else:
 		var card_index = 0
+		var tolerence = 4
 		for i in range(0,comp_hand.size(),1):
 			if comp_hand[i].card_value > card_on_table[0].card_value:
 				comp_pick = comp_hand[i]
 				card_index = i
-				comp_play.emit(card_index)
-				break
+				var selisih_value = comp_pick.card_value - card_on_table[0].card_value
+				if comp_hand.size() <=3 or tolerence >= selisih_value:
+					break
+				elif selisih_value > tolerence and comp_hand.size() >3:
+					comp_turn_pass()
+					return
 			else:
 				comp_pick = null
 		if comp_pick != null:
 			card_on_table.clear()
 			print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
+			comp_play.emit(card_index)
 			card_on_table.append(comp_pick)
 			card_table.emit(comp_pick)
 			comp_hand.remove_at(card_index)
 			switch_turn()
 		else:
-			print("card invalid")
+			comp_turn_pass()
 	
 func switch_turn():
 	if is_player_turn:
@@ -72,12 +81,19 @@ func switch_turn():
 	else:
 		is_player_turn = true
 
+func player_turn_pass():
+	card_on_table.clear()
+	switch_turn()
 	
-
+func comp_turn_pass():
+	comp_pass.emit()
+	card_on_table.clear()
+	switch_turn()
+				
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$"../Basic Ui".player_play.connect(player_turn)
-	
+	$"../Basic Ui".player_pass.connect(player_turn_pass)
 	
 
 
