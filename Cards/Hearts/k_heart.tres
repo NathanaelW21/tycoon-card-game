@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="Card" load_steps=2 format=3 uid="uid://cx6cxsbvagwba"]
+[gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://cx6cxsbvagwba"]
 
 [ext_resource type="Script" uid="uid://cp87tcm73w8i6" path="res://Card.gd" id="1_5dhld"]
+[ext_resource type="Texture2D" uid="uid://en634585kwxp" path="res://Card Texture/Hearts/39.png" id="2_dsxak"]
 
 [resource]
 script = ExtResource("1_5dhld")
 suit_type = 2
 card_rank = "K"
 card_value = 11
+texture = ExtResource("2_dsxak")
 metadata/_custom_type_script = "uid://cp87tcm73w8i6"
