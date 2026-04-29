@@ -22,8 +22,6 @@ var suit_path : Array = []
 var file_path = "res://Cards/"
 
 @onready var player_card: Label = $PlayerCard
-@onready var next: Button = $controls/MarginContainer/GridContainer/Next
-@onready var previous: Button = $controls/MarginContainer/GridContainer/Previous
 
 
 func load_all_cards():
