@@ -11,7 +11,7 @@ var comp_hand : Array = []
 @export  var card : Resource
 @export var card_scene : PackedScene
 
-var selected_index = -1 
+var selected_indices : Array = [-1]
 var index_hand_c = 0
 
 signal player_play 
@@ -37,17 +37,20 @@ func display_hand():
 func _on_card_ui_pressed(index: int, card_node: Control):
 	var card_button = card_node.get_node("TextureButton")
 	
-	if selected_index == index:
+	if index in selected_indices:
 		card_button.position.y = 0
-		selected_index = -1
+		selected_indices.erase(index)
 		return
-	
-	for child in hand_container.get_children():
-		child.get_node("TextureButton").position.y = 0
-	
-	card_button.position.y = -30
-	selected_index = index
-	print("Card Ready")
+	elif selected_indices.is_empty() or player_hand[index].card_value == player_hand[selected_indices[0]].card_value:
+		selected_indices.append(index)
+		card_button.position.y = -30
+	else:
+		for i in range(0, selected_indices.size()):
+			hand_container.get_child(selected_indices[i]).get_node("TextureButton").position.y = 0
+		selected_indices.clear()
+		selected_indices.append(index)
+		card_button.position.y = -30
+
 
 func grab_player_hand(hand):
 	player_hand = hand
@@ -61,23 +64,30 @@ func grab_label_comp(index_hand_c):
 	var suit_name = card.Suit.keys()[comp_card.suit_type]
 	computer_label.text = "Computer Picks : " + str(comp_card.card_rank) + " of " + str(suit_name)
 
-func grab_label_table(card_table):
-	var suit_name = card.Suit.keys()[card_table.suit_type]
-	table_label.text = "Card On Table : " + str(card_table.card_rank) + " of " + str(suit_name)
+func grab_label_table(cards_played:Array):
+	var label_tabel = ""
+	for card_played in cards_played:
+		var suit_name = card.Suit.keys()[card_played.suit_type]
+		label_tabel += "Card On Table : " + str(card_played.card_rank) + " of " + str(suit_name)
+		if cards_played.size() > 1:
+			label_tabel += ","
+		
+	table_label.text = label_tabel
 
 	
 func _on_play_pressed() -> void:
 	if not game_manager.is_player_turn:
 		print("Not your turn, wait")
 		return
-		
-	if selected_index == -1:
-		print("Pick A Card First!")
 	
-	player_play.emit(selected_index)
-	hand_container.get_child(selected_index).queue_free()
-	selected_index = -1
-	display_hand()
+
+	if selected_indices.is_empty():
+		print("Pick A Card First!")
+		return
+		
+	selected_indices.sort_custom(func(a, b): return a > b)
+	
+	player_play.emit(selected_indices)
 		
 
 func _on_pass_pressed() -> void:
@@ -93,7 +103,7 @@ func  _on_comp_pass():
 
 func _ready() -> void:
 	$"../GameManager".comp_play.connect(grab_label_comp)
-	$"../GameManager".card_table.connect(grab_label_table)
+	$"../GameManager".cards_table.connect(grab_label_table)
 	$"../GameManager".comp_pass.connect(_on_comp_pass)
 	
 func _process(delta: float) -> void:

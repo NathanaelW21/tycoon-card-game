@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var basic_ui: CanvasLayer = $"../Basic Ui"
+
 var player_hand :Array = []
 var comp_hand : Array = []
 var card_on_table : Array = []
@@ -7,7 +9,7 @@ var card_on_table : Array = []
 var is_player_turn : bool = true
 
 signal comp_play
-signal card_table
+signal cards_table
 
 signal comp_pass
 
@@ -16,35 +18,69 @@ func grab_player_hand(hand):
 
 func grab_comp_hand(hand):
 	comp_hand = hand
+
+# fungsi khusu kalo player boleh mainin tangan pilihannya
+func valid_play(player_picks:Array):
+	card_on_table.clear()
+	for i in range(player_picks.size()):
+		card_on_table.append(player_hand[player_picks[i]])
+		player_hand.remove_at(player_picks[i])
 	
-func player_turn(index_hand_p):
-	var player_pick = player_hand[index_hand_p]
+	player_picks.clear()
+	cards_table.emit(card_on_table) # kode ini masih belom di ubah di ui
+	basic_ui.display_hand()
+	switch_turn()
+
+# fungsi khusus kalo player gak boleh mainin tangan pilihannya
+func invalid_play():
+	basic_ui.display_hand()
+	print("Card Invalid")
+	
+func player_turn(selected_indices:Array):
+	var player_picks : Array = selected_indices
 	if card_on_table.is_empty():
-		print("Player played a ",player_pick.card_rank,player_pick.suit_type)
-		card_on_table.append(player_pick)
-		card_table.emit(player_pick)
-		player_hand.remove_at(index_hand_p)
-		switch_turn()
+		valid_play(player_picks)
 	else:
-		if card_on_table[0].card_value < player_pick.card_value:
-			card_on_table.clear()
-			print("Player played a ",player_pick.card_rank,player_pick.suit_type)
-			card_on_table.append(player_pick)
-			card_table.emit(player_pick)
-			player_hand.remove_at(index_hand_p)
-			switch_turn()
+		if card_on_table.size() == player_picks.size():
+			if card_on_table[0].card_value < player_hand[player_picks[0]].card_value:
+				valid_play(player_picks)
+			else: 
+				invalid_play()
 		else:
-			print("card invalid")
+			invalid_play()
+			
+func get_card_groups() -> Array:
+	var all_comb_cards : Array = [] # Buat nyimpen semua kombinasi pair, three/four of a kind yang ada
+	var current_group : Array = [] # Group mini sebelum di append ke all_comb_cards
+	for i in range(0, comp_hand.size()):
+		var card_new = comp_hand[i]
+		if current_group.size() == 0: # Kalo kosomg bakal langsung bikin grup baru
+			current_group.append(i)
+		# Kalo udh ada isi bakal bandingin kalo valuenya sama ato kaga
+		elif comp_hand[current_group[0]].card_value == card_new.card_value:
+			current_group.append(i)
+		else:
+			all_comb_cards.append(current_group.duplicate())
+			current_group = [i]
 	
+	# Biar semua kartu masuk dan ga ada yang ngegantung 
+	if current_group.size() > 0:
+		all_comb_cards.append(current_group)
+		
+	return all_comb_cards
+
 func comp_turn():
-	var comp_pick = null
+	var all_comb_cards : Array = get_card_groups()
+	var comp_picks : Array  = []
 	if card_on_table.is_empty():
-		comp_pick = comp_hand[0]
-		comp_play.emit(0)
-		print("Computer played a ",comp_pick.card_rank,comp_pick.suit_type)
-		card_on_table.append(comp_pick)
-		card_table.emit(comp_pick)
-		comp_hand.remove_at(0)
+		comp_picks = all_comb_cards[0].duplicate()
+		card_on_table.clear()
+		for i in range(comp_picks.size()):
+			card_on_table.append(comp_hand[comp_picks[i]])
+			comp_hand.remove_at(comp_picks[i])
+		
+		comp_picks.clear()
+		cards_table.emit(card_on_table) # kode ini masih belom di ubah di ui
 		switch_turn()
 		
 	else:
@@ -67,7 +103,7 @@ func comp_turn():
 			print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
 			comp_play.emit(card_index)
 			card_on_table.append(comp_pick)
-			card_table.emit(comp_pick)
+			cards_table.emit(comp_pick)
 			comp_hand.remove_at(card_index)
 			switch_turn()
 		else:

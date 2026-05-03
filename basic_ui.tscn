@@ -29,7 +29,7 @@ horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/margin_bottom = 200
+theme_override_constants/margin_bottom = 150
 
 [node name="Table" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -45,31 +45,34 @@ theme_override_constants/margin_top = 1
 layout_mode = 2
 
 [node name="HandContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer"]
-clip_contents = true
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 theme_override_constants/h_separation = -60
 theme_override_constants/v_separation = -80
 columns = 13
 
-[node name="GridContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer5" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 20
+
+[node name="GridContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.0
-theme_override_constants/h_separation = 50
-columns = 2
+theme_override_constants/separation = 150
+alignment = 1
 
 [node name="Play" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer"]
-custom_minimum_size = Vector2(50, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Play"
 icon_alignment = 1
 
 [node name="Pass" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer"]
-custom_minimum_size = Vector2(50, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Pass"
