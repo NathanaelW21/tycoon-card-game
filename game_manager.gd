@@ -84,30 +84,45 @@ func comp_turn():
 		switch_turn()
 		
 	else:
-		var card_index = 0
-		var tolerence = 4
-		for i in range(0,comp_hand.size(),1):
-			if comp_hand[i].card_value > card_on_table[0].card_value:
-				comp_pick = comp_hand[i]
-				card_index = i
-				var selisih_value = comp_pick.card_value - card_on_table[0].card_value
-				if comp_hand.size() <=3 or tolerence >= selisih_value:
+		for i in range(0,all_comb_cards.size(),1):
+			var current_group : Array = all_comb_cards[i]
+			if current_group.size() >= card_on_table.size():
+				if comp_hand[current_group[0]].card_value > card_on_table[0].card_value:
+					for j in range(card_on_table.size()):
+						comp_picks = current_group[j].append()
+					card_on_table.clear()
+					comp_picks.sort_custom(func(a, b): return a > b)
+					for j in range(comp_picks.size()):
+						card_on_table.append(comp_hand[comp_picks[j]])
+						comp_hand.remove_at(comp_picks[j])
+						
+					comp_picks.clear()
+					cards_table.emit(card_on_table)  # kode ini masih belom di ubah di ui
+					comp_play.emit(comp_picks) # kode ini masih belom di ubah di ui
+					switch_turn()
 					break
-				elif selisih_value > tolerence and comp_hand.size() >3:
-					comp_turn_pass()
-					return
-			else:
-				comp_pick = null
-		if comp_pick != null:
-			card_on_table.clear()
-			print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
-			comp_play.emit(card_index)
-			card_on_table.append(comp_pick)
-			cards_table.emit(comp_pick)
-			comp_hand.remove_at(card_index)
-			switch_turn()
-		else:
-			comp_turn_pass()
+					
+# ini tinggal modif kode lagi biar lebih smart dia liat gap antar kartu sama kapan dia milih pass semua kode di bawah hehe
+				#comp_pick = comp_hand[i]
+				#card_index = i
+				#var selisih_value = comp_pick.card_value - card_on_table[0].card_value
+				#if comp_hand.size() <=3 or tolerence >= selisih_value:
+					#break
+				#elif selisih_value > tolerence and comp_hand.size() >3:
+					#comp_turn_pass()
+					#return
+			#else:
+				#comp_pick = null
+		#if comp_pick != null:
+			#card_on_table.clear()
+			#print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
+			#comp_play.emit(card_index)
+			#card_on_table.append(comp_pick)
+			#cards_table.emit(comp_pick)
+			#comp_hand.remove_at(card_index)
+			#switch_turn()
+		#else:
+			#comp_turn_pass()
 	
 func switch_turn():
 	if is_player_turn:
