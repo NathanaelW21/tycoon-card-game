@@ -59,20 +59,26 @@ func grab_player_hand(hand):
 func grab_comp_hand(hand):
 	comp_hand = hand
 
-func grab_label_comp(index_hand_c):
-	var comp_card = comp_hand[index_hand_c]
-	var suit_name = card.Suit.keys()[comp_card.suit_type]
-	computer_label.text = "Computer Picks : " + str(comp_card.card_rank) + " of " + str(suit_name)
+func grab_label_comp(comp_picks : Array):
+	var label_c = "Computer picks : "
+	for i in range (0, comp_picks.size(),1):
+		var comp_card = comp_hand[comp_picks[i]]
+		var suit_name = card.Suit.keys()[comp_card.suit_type]
+		label_c += str(comp_card.card_rank) + " of " + suit_name 
+		if i < comp_picks.size()-1:
+			label_c += ", "
+	computer_label.text = label_c
 
 func grab_label_table(cards_played:Array):
-	var label_tabel = ""
-	for card_played in cards_played:
-		var suit_name = card.Suit.keys()[card_played.suit_type]
-		label_tabel += "Card On Table : " + str(card_played.card_rank) + " of " + str(suit_name)
-		if cards_played.size() > 1:
-			label_tabel += ","
+	var label_t = "Card On Table : "
+	for i in range(0, cards_played.size(), 1):
+		var card_table = cards_played[i]
+		var suit_name = card.Suit.keys()[card_table.suit_type]
+		label_t += str(card_table.card_rank) + " of " + suit_name
+		if i < cards_played.size()-1 :
+			label_t += ", "
 		
-	table_label.text = label_tabel
+	table_label.text = label_t
 
 	
 func _on_play_pressed() -> void:

@@ -27,7 +27,7 @@ func valid_play(player_picks:Array):
 		player_hand.remove_at(player_picks[i])
 	
 	player_picks.clear()
-	cards_table.emit(card_on_table) # kode ini masih belom di ubah di ui
+	cards_table.emit(card_on_table) 
 	basic_ui.display_hand()
 	switch_turn()
 
@@ -49,7 +49,7 @@ func player_turn(selected_indices:Array):
 		else:
 			invalid_play()
 			
-func get_card_groups() -> Array:
+func get_card_groups() -> Array: # untuk ngekelompikin karu jadi pair/trio/quad 
 	var all_comb_cards : Array = [] # Buat nyimpen semua kombinasi pair, three/four of a kind yang ada
 	var current_group : Array = [] # Group mini sebelum di append ke all_comb_cards
 	for i in range(0, comp_hand.size()):
@@ -69,10 +69,10 @@ func get_card_groups() -> Array:
 		
 	return all_comb_cards
 
-func comp_turn():
+func comp_turn(): 
 	var all_comb_cards : Array = get_card_groups()
 	var comp_picks : Array  = []
-	if card_on_table.is_empty():
+	if card_on_table.is_empty(): # kondisi jika meja kosong
 		comp_picks = all_comb_cards[0].duplicate()
 		card_on_table.clear()
 		for i in range(comp_picks.size()):
@@ -80,49 +80,39 @@ func comp_turn():
 			comp_hand.remove_at(comp_picks[i])
 		
 		comp_picks.clear()
-		cards_table.emit(card_on_table) # kode ini masih belom di ubah di ui
+		cards_table.emit(card_on_table) 
 		switch_turn()
 		
-	else:
+	else: # kondisi jika meja tidak kosong
+		var tolerence = 4 # batas toleransi gap antar value kartu pilihan sama kartu meja
 		for i in range(0,all_comb_cards.size(),1):
 			var current_group : Array = all_comb_cards[i]
-			if current_group.size() >= card_on_table.size():
-				if comp_hand[current_group[0]].card_value > card_on_table[0].card_value:
+			if current_group.size() >= card_on_table.size(): # ngecek apakah tangan jumlahnya sama
+				if comp_hand[current_group[0]].card_value > card_on_table[0].card_value: # ngecek apakah tangan valuenya diatas
 					for j in range(card_on_table.size()):
-						comp_picks = current_group[j].append()
-					card_on_table.clear()
-					comp_picks.sort_custom(func(a, b): return a > b)
-					for j in range(comp_picks.size()):
-						card_on_table.append(comp_hand[comp_picks[j]])
-						comp_hand.remove_at(comp_picks[j])
+						comp_picks.append(current_group[j]) 
 						
-					comp_picks.clear()
-					cards_table.emit(card_on_table)  # kode ini masih belom di ubah di ui
-					comp_play.emit(comp_picks) # kode ini masih belom di ubah di ui
-					switch_turn()
-					break
-					
-# ini tinggal modif kode lagi biar lebih smart dia liat gap antar kartu sama kapan dia milih pass semua kode di bawah hehe
-				#comp_pick = comp_hand[i]
-				#card_index = i
-				#var selisih_value = comp_pick.card_value - card_on_table[0].card_value
-				#if comp_hand.size() <=3 or tolerence >= selisih_value:
-					#break
-				#elif selisih_value > tolerence and comp_hand.size() >3:
-					#comp_turn_pass()
-					#return
-			#else:
-				#comp_pick = null
-		#if comp_pick != null:
-			#card_on_table.clear()
-			#print("Comp played a ",comp_pick.card_rank,comp_pick.suit_type)
-			#comp_play.emit(card_index)
-			#card_on_table.append(comp_pick)
-			#cards_table.emit(comp_pick)
-			#comp_hand.remove_at(card_index)
-			#switch_turn()
-		#else:
-			#comp_turn_pass()
+					# pengecekan kondisi tangan + table 
+					var selisih_value = comp_hand[comp_picks[0]].card_value - card_on_table[0].card_value
+					if comp_hand.size() <=3 or tolerence >= selisih_value:
+						break
+					else:
+						comp_picks.clear()
+						break
+						
+		# tangan dimainkan ke meja			
+		if comp_picks.size() > 0:
+			card_on_table.clear()
+			comp_picks.sort_custom(func(a, b): return a > b)
+			for j in range(comp_picks.size()):
+				card_on_table.append(comp_hand[comp_picks[j]])
+				comp_hand.remove_at(comp_picks[j])
+						
+			cards_table.emit(card_on_table) 
+			comp_play.emit(comp_picks) # kode ini masih belom di ubah di ui
+			switch_turn()
+		else:
+			comp_turn_pass()
 	
 func switch_turn():
 	if is_player_turn:
