@@ -1,14 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://byg24f0v401ux"]
+[gd_scene format=3 uid="uid://byg24f0v401ux"]
 
 [ext_resource type="Script" uid="uid://bc3gx4604h8fc" path="res://world.gd" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://btdl45ywh1xqx" path="res://basic_ui.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://6aupf0408rqc" path="res://game_manager.tscn" id="3_tlwt5"]
 
-[node name="World" type="Node2D"]
+[node name="World" type="Node2D" unique_id=2068083218]
 script = ExtResource("1_f3sb7")
 metadata/_edit_horizontal_guides_ = [-43.0]
 
-[node name="GameManager" parent="." instance=ExtResource("3_tlwt5")]
+[node name="GameManager" parent="." unique_id=2137671594 instance=ExtResource("3_tlwt5")]
 position = Vector2(1, -2)
 
-[node name="Basic Ui" parent="." instance=ExtResource("2_fj7yv")]
+[node name="Basic Ui" parent="." unique_id=922986612 instance=ExtResource("2_fj7yv")]

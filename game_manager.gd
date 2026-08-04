@@ -19,7 +19,7 @@ func grab_player_hand(hand):
 func grab_comp_hand(hand):
 	comp_hand = hand
 
-# fungsi khusu kalo player boleh mainin tangan pilihannya
+# fungsi khusus kalo player boleh mainin tangan pilihannya
 func valid_play(player_picks:Array):
 	card_on_table.clear()
 	for i in range(player_picks.size()):
@@ -75,6 +75,8 @@ func comp_turn():
 	if card_on_table.is_empty(): # kondisi jika meja kosong
 		comp_picks = all_comb_cards[0].duplicate()
 		card_on_table.clear()
+		comp_picks.sort_custom(func(a, b): return a > b)
+		comp_play.emit(comp_picks)
 		for i in range(comp_picks.size()):
 			card_on_table.append(comp_hand[comp_picks[i]])
 			comp_hand.remove_at(comp_picks[i])
@@ -104,12 +106,12 @@ func comp_turn():
 		if comp_picks.size() > 0:
 			card_on_table.clear()
 			comp_picks.sort_custom(func(a, b): return a > b)
+			comp_play.emit(comp_picks)
 			for j in range(comp_picks.size()):
 				card_on_table.append(comp_hand[comp_picks[j]])
 				comp_hand.remove_at(comp_picks[j])
 						
-			cards_table.emit(card_on_table) 
-			comp_play.emit(comp_picks) # kode ini masih belom di ubah di ui
+			cards_table.emit(card_on_table)
 			switch_turn()
 		else:
 			comp_turn_pass()

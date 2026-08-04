@@ -12,7 +12,7 @@ signal comp_hand_ui(comp_hand:Array)
 signal player_hand_gm(player_hand:Array)
 signal comp_hand_gm(comp_hand:Array)
 
-# array buat nyimpen karu yang in play
+# array buat nyimpen kartu yang in play
 var player_hand : Array = []
 var comp_hand : Array = []
 
@@ -20,8 +20,6 @@ var comp_hand : Array = []
 var suit_path : Array = []
 # string file path folder Cards
 var file_path = "res://Cards/"
-
-@onready var player_card: Label = $PlayerCard
 
 
 func load_all_cards():
@@ -83,9 +81,6 @@ func _ready() -> void:
 	print("c hand")
 	for i in comp_hand:
 		print("Value : ", i.suit_type, " Rank  : ", i.card_rank)
-		
-
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

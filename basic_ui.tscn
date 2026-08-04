@@ -1,15 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://btdl45ywh1xqx"]
+[gd_scene format=3 uid="uid://btdl45ywh1xqx"]
 
 [ext_resource type="Script" uid="uid://bag565mtngysd" path="res://basic_ui.gd" id="1_gu42b"]
 [ext_resource type="Script" uid="uid://cp87tcm73w8i6" path="res://Card.gd" id="2_c5rif"]
 [ext_resource type="PackedScene" uid="uid://cjuv4umy11fph" path="res://card_ui.tscn" id="3_q3thd"]
 
-[node name="Basic Ui" type="CanvasLayer"]
+[node name="Basic Ui" type="CanvasLayer" unique_id=1673326810]
 script = ExtResource("1_gu42b")
 card = ExtResource("2_c5rif")
 card_scene = ExtResource("3_q3thd")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=167438717]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,45 +17,45 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1581864986]
 layout_mode = 2
 alignment = 1
 
-[node name="Computer" type="Label" parent="HBoxContainer/VBoxContainer"]
+[node name="Computer" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=681762889]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Computer Picks : "
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=789667134]
 layout_mode = 2
 theme_override_constants/margin_bottom = 150
 
-[node name="Table" type="Label" parent="HBoxContainer/VBoxContainer"]
+[node name="Table" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1932563583]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Card On Table : "
 horizontal_alignment = 1
 
-[node name="MarginContainer4" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1339171669]
 layout_mode = 2
 theme_override_constants/margin_top = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=296924173]
 layout_mode = 2
 
-[node name="HandContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="HandContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer" unique_id=1827553217]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 theme_override_constants/h_separation = -60
 theme_override_constants/v_separation = -80
 columns = 13
 
-[node name="MarginContainer5" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer5" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1480965400]
 layout_mode = 2
 theme_override_constants/margin_bottom = 20
 
-[node name="GridContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="GridContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1746884391]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -64,21 +64,21 @@ size_flags_stretch_ratio = 0.0
 theme_override_constants/separation = 150
 alignment = 1
 
-[node name="Play" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer"]
+[node name="Play" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer" unique_id=1528974502]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Play"
 icon_alignment = 1
 
-[node name="Pass" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer"]
+[node name="Pass" type="Button" parent="HBoxContainer/VBoxContainer/GridContainer" unique_id=89573633]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Pass"
 icon_alignment = 1
 
-[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1369114024]
 layout_mode = 2
 theme_override_constants/margin_bottom = 10
 
