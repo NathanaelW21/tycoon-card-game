@@ -1,7 +1,6 @@
 extends CanvasLayer
 
 var player_hand :Array = []
-var comp_hand : Array = []
 
 # buat akses label player, computer, table
 @onready var computer_label: Label = $HBoxContainer/VBoxContainer/Computer
@@ -11,7 +10,7 @@ var comp_hand : Array = []
 @export  var card : Resource
 @export var card_scene : PackedScene
 
-var selected_indices : Array = [-1]
+var selected_indices : Array = []
 var index_hand_c = 0
 
 signal player_play 
@@ -56,36 +55,30 @@ func grab_player_hand(hand):
 	player_hand = hand
 	display_hand()
 	
-func grab_comp_hand(hand):
-	comp_hand = hand
+func cards_to_text(cards : Array):
+	var names : Array= []
+	for c in cards:
+		names.append(str(c.card_rank) + " of " + card.Suit.keys()[c.suit_type])
+	return ", ".join(names)
 
 func grab_label_comp(comp_picks : Array):
-	var label_c = "Computer picks : "
-	for i in range (0, comp_picks.size(),1):
-		var comp_card = comp_hand[comp_picks[i]]
-		var suit_name = card.Suit.keys()[comp_card.suit_type]
-		label_c += str(comp_card.card_rank) + " of " + suit_name 
-		if i < comp_picks.size()-1:
-			label_c += ", "
-	computer_label.text = label_c
+	computer_label.text = "Computer picks : " + cards_to_text(comp_picks)
+	#var label_c = "Computer picks : "
+	#for i in range (0, comp_picks.size(),1):
+		#var comp_card = comp_hand[comp_picks[i]]
+		#var suit_name = card.Suit.keys()[comp_card.suit_type]
+		#label_c += str(comp_card.card_rank) + " of " + suit_name 
+		#if i < comp_picks.size()-1:
+			#label_c += ", "
+	#computer_label.text = label_c
 
 func grab_label_table(cards_played:Array):
-	var label_t = "Card On Table : "
-	for i in range(0, cards_played.size(), 1):
-		var card_table = cards_played[i]
-		var suit_name = card.Suit.keys()[card_table.suit_type]
-		label_t += str(card_table.card_rank) + " of " + suit_name
-		if i < cards_played.size()-1 :
-			label_t += ", "
-		
-	table_label.text = label_t
-
+	table_label.text = "Card On Table : " + cards_to_text(cards_played)
 	
 func _on_play_pressed() -> void:
 	if not game_manager.is_player_turn:
 		print("Not your turn, wait")
 		return
-	
 
 	if selected_indices.is_empty():
 		print("Pick A Card First!")
@@ -93,15 +86,22 @@ func _on_play_pressed() -> void:
 		
 	selected_indices.sort_custom(func(a, b): return a > b)
 	
-	player_play.emit(selected_indices)
+	player_play.emit(selected_indices.duplicate())
+	selected_indices.clear()
 		
 
 func _on_pass_pressed() -> void:
 	if not game_manager.is_player_turn:
 		print("Not your turn, wait")
 		return
+	
+	if game_manager.card_on_table.is_empty():
+		print("UI : table is empty")
+		return
+
 	table_label.text = "Table Cleared (Player Pass)"
 	player_pass.emit()
+	
 
 func  _on_comp_pass():
 	table_label.text = "Table Cleared (Computer Pass)"

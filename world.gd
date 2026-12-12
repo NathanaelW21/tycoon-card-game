@@ -65,7 +65,6 @@ func _ready() -> void:
 	
 	# buat ngirim player & comp hand ke basic_ui & game_manager
 	player_hand_ui.connect($"Basic Ui".grab_player_hand)
-	comp_hand_ui.connect($"Basic Ui".grab_comp_hand)
 	player_hand_ui.emit(player_hand)
 	comp_hand_ui.emit(comp_hand)
 	

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://co5bhowvo21sb"]
+
+[node name="Win_Screen" type="CanvasLayer" unique_id=1327936637]
+
+[node name="Panel" type="Panel" parent="." unique_id=407110744]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=734443499]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=755330849]
+layout_mode = 2

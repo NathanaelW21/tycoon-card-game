@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://6aupf0408rqc"]
 
 [ext_resource type="Script" uid="uid://da73pwj1s2f6" path="res://game_manager.gd" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://co5bhowvo21sb" path="res://Win-Lose_UI/win_screen.tscn" id="2_o2178"]
+[ext_resource type="PackedScene" uid="uid://bk1w6b36efxj6" path="res://Win-Lose_UI/lose_screen.tscn" id="3_d5upp"]
 
 [node name="GameManager" type="Node2D" unique_id=1166262444]
 script = ExtResource("1_70yv6")
+win_screen = ExtResource("2_o2178")
+lose_screen = ExtResource("3_d5upp")
